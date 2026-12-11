@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transactions | Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="content">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-right-left"></i> All Transactions</h2>
+          <button type="button" class="btn btn-primary" id="addTxBtn"><i class="fa-solid fa-plus"></i> Add Transaction</button>
+        </div>
+
+        <!-- Search & filters -->
+        <form class="filters" id="filterForm" onsubmit="return false">
+          <div class="input-icon search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="search" class="input" placeholder="Search title or description..." maxlength="50" aria-label="Search" />
+          </div>
+          <select id="filterType" class="input" aria-label="Filter by type">
+            <option value="">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <select id="filterCategory" class="input" aria-label="Filter by category"></select>
+          <input type="date" id="startDate" class="input" aria-label="From date" title="From date" />
+          <input type="date" id="endDate" class="input" aria-label="To date" title="To date" />
+          <select id="sort" class="input" aria-label="Sort by">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="highest">Amount: high → low</option>
+            <option value="lowest">Amount: low → high</option>
+          </select>
+          <button type="button" class="btn btn-outline" id="resetFilters" title="Clear all filters"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        </form>
+
+        <div class="totals-bar">
+          <span>Results: <strong id="resultCount">0</strong></span>
+          <span>Income: <strong class="text-income" id="filteredIncome">₹0</strong></span>
+          <span>Expenses: <strong class="text-expense" id="filteredExpense">₹0</strong></span>
+          <span>Net: <strong id="filteredNet">₹0</strong></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Title</th><th>Category</th><th class="hide-sm">Type</th>
+                <th class="hide-sm">Payment</th><th class="num">Amount</th><th class="num">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txBody"><tr><td colspan="7"><div class="spinner"></div></td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span id="pageInfo">Page 1 of 1</span>
+          <div class="btns">
+            <button type="button" class="btn btn-outline btn-sm" id="prevPage"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+            <button type="button" class="btn btn-outline btn-sm" id="nextPage">Next <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/transactionForm.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

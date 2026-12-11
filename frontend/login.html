@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <button type="button" class="icon-btn auth-theme" onclick="toggleTheme()" aria-label="Toggle dark mode">
+    <i class="theme-icon fa-solid fa-moon"></i>
+  </button>
+
+  <div class="auth-page">
+    <div class="auth-side">
+      <a href="index.html" class="brand" style="text-decoration:none"><span class="brand-logo"><i class="fa-solid fa-wallet"></i></span> Smart Expense</a>
+      <h1>Welcome back!</h1>
+      <p>Log in to see your balance, budgets and smart saving insights.</p>
+      <ul>
+        <li><i class="fa-solid fa-shield-halved"></i> Passwords hashed with bcrypt</li>
+        <li><i class="fa-solid fa-key"></i> Secure JWT authentication</li>
+        <li><i class="fa-solid fa-chart-line"></i> Real-time charts from your data</li>
+      </ul>
+    </div>
+
+    <div class="auth-form-wrap">
+      <form class="auth-card" id="loginForm" novalidate>
+        <h2>Login</h2>
+        <p>Enter your email and password</p>
+        <div class="form-error hidden" id="formError" role="alert"></div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="email" class="input" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" class="input" placeholder="Your password" autocomplete="current-password" required />
+            <button type="button" class="toggle-password" data-target="password" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        <div class="auth-switch">Don't have an account? <a href="register.html">Register</a></div>
+      </form>
+      <footer class="footer auth-footer">© Smart Expense Tracker · Developed by <strong>Shreya Jaiswal</strong></footer>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

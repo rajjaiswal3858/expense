@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics | Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="content">
+      <div class="toolbar">
+        <div class="left">
+          <label for="monthPicker" class="text-muted">Month:</label>
+          <input type="month" id="monthPicker" class="input" />
+          <label for="rangePicker" class="text-muted">Trend range:</label>
+          <select id="rangePicker" class="input">
+            <option value="3">Last 3 months</option>
+            <option value="6" selected>Last 6 months</option>
+            <option value="12">Last 12 months</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2-equal">
+        <div class="card">
+          <div class="card-header"><h2><i class="fa-solid fa-chart-pie"></i> Expenses by Category</h2><span class="text-muted" id="catMonth"></span></div>
+          <div class="chart-box">
+            <canvas id="categoryChart" role="img" aria-label="Doughnut chart of expenses by category"></canvas>
+            <div class="chart-empty hidden" id="categoryEmpty">No expenses in this month.</div>
+          </div>
+          <details class="data-table"><summary>Show data table</summary>
+            <table class="table"><thead><tr><th>Category</th><th class="num">Amount</th><th class="num">Share</th></tr></thead><tbody id="categoryTable"></tbody></table>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2><i class="fa-solid fa-credit-card"></i> Expenses by Payment Method</h2></div>
+          <div class="chart-box">
+            <canvas id="paymentChart" role="img" aria-label="Pie chart of expenses by payment method"></canvas>
+            <div class="chart-empty hidden" id="paymentEmpty">No expenses in this month.</div>
+          </div>
+          <details class="data-table"><summary>Show data table</summary>
+            <table class="table"><thead><tr><th>Method</th><th class="num">Amount</th></tr></thead><tbody id="paymentTable"></tbody></table>
+          </details>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px">
+        <div class="card-header"><h2><i class="fa-solid fa-chart-column"></i> Income vs Expenses by Month</h2></div>
+        <div class="chart-box">
+          <canvas id="monthlyChart" role="img" aria-label="Bar chart of monthly income and expenses"></canvas>
+        </div>
+        <details class="data-table"><summary>Show data table</summary>
+          <table class="table"><thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Savings</th></tr></thead><tbody id="monthlyTable"></tbody></table>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2><i class="fa-solid fa-chart-line"></i> Daily Spending</h2><span class="text-muted" id="dailyMonth"></span></div>
+        <div class="chart-box">
+          <canvas id="dailyChart" role="img" aria-label="Line chart of spending per day"></canvas>
+        </div>
+        <details class="data-table"><summary>Show data table</summary>
+          <table class="table"><thead><tr><th>Day</th><th class="num">Spent</th></tr></thead><tbody id="dailyTable"></tbody></table>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

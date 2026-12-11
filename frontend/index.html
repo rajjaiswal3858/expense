@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="landing">
+    <nav class="landing-nav">
+      <div class="brand"><span class="brand-logo"><i class="fa-solid fa-wallet"></i></span> Smart Expense</div>
+      <div class="actions" id="navActions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-light">Get Started</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Take control of your money with<br /><span>Smart Expense Tracker</span></h1>
+      <p>Record income and expenses, set monthly budgets, see beautiful charts and get smart saving
+        suggestions - all in one secure dashboard.</p>
+      <div class="actions" id="heroActions">
+        <a href="register.html" class="btn btn-light"><i class="fa-solid fa-rocket"></i> Create free account</a>
+        <a href="login.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)"><i class="fa-solid fa-right-to-bracket"></i> I already have an account</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature"><i class="fa-solid fa-right-left"></i><h3>Track transactions</h3><p>Add, edit, search and filter every income and expense.</p></div>
+      <div class="feature"><i class="fa-solid fa-bullseye"></i><h3>Smart budgets</h3><p>Monthly and category budgets with 80% warnings and alerts.</p></div>
+      <div class="feature"><i class="fa-solid fa-chart-pie"></i><h3>Visual analytics</h3><p>Doughnut, pie, bar and line charts from your real data.</p></div>
+      <div class="feature"><i class="fa-solid fa-lightbulb"></i><h3>Smart insights</h3><p>Rule-based tips on how to spend less and save more.</p></div>
+    </section>
+    <footer class="footer landing-footer">© Smart Expense Tracker · Developed by <strong>Shreya Jaiswal</strong></footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Already logged in? Show a "Go to dashboard" button instead of login/register.
+    if (getToken()) {
+      document.getElementById('navActions').innerHTML =
+        '<a href="dashboard.html" class="btn btn-light"><i class="fa-solid fa-gauge-high"></i> Go to Dashboard</a>';
+      document.getElementById('heroActions').innerHTML =
+        '<a href="dashboard.html" class="btn btn-light"><i class="fa-solid fa-gauge-high"></i> Open my dashboard</a>';
+    }
+  </script>
+</body>
+</html>

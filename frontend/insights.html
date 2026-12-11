@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Insights | Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="content">
+      <div class="toolbar">
+        <div class="left">
+          <label for="monthPicker" class="text-muted">Month:</label>
+          <input type="month" id="monthPicker" class="input" />
+        </div>
+        <span class="text-muted" style="font-size:.85rem"><i class="fa-solid fa-circle-info"></i> Insights are calculated from your own data using simple rules - no external AI.</span>
+      </div>
+
+      <div class="insight-grid">
+        <div class="card insight-card">
+          <div class="label"><i class="fa-solid fa-crown"></i> Highest spending category</div>
+          <div class="value" id="hiCategory">—</div>
+          <div class="meta text-muted" id="hiCategoryMeta"></div>
+        </div>
+        <div class="card insight-card">
+          <div class="label"><i class="fa-solid fa-scale-balanced"></i> vs previous month</div>
+          <div class="value" id="hiChange">—</div>
+          <div class="meta text-muted" id="hiChangeMeta"></div>
+        </div>
+        <div class="card insight-card">
+          <div class="label"><i class="fa-solid fa-piggy-bank"></i> Savings</div>
+          <div class="value" id="hiSavings">—</div>
+          <div class="meta text-muted" id="hiSavingsMeta"></div>
+        </div>
+        <div class="card insight-card">
+          <div class="label"><i class="fa-solid fa-chart-line"></i> Spending trend</div>
+          <div class="value" id="hiTrend">—</div>
+          <div class="meta text-muted" id="hiTrendMeta"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2><i class="fa-solid fa-lightbulb"></i> Saving Suggestions</h2></div>
+          <div id="suggestions"><div class="spinner"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2><i class="fa-solid fa-calendar-week"></i> Last 3 Months</h2></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Month</th><th class="num">Income</th><th class="num">Spent</th><th class="num">Saved</th></tr></thead>
+              <tbody id="last3Body"></tbody>
+            </table>
+          </div>
+          <p class="text-muted" style="font-size:.85rem;margin-top:12px" id="dailyAvg"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2><i class="fa-solid fa-code-compare"></i> Category Comparison</h2><span class="text-muted" id="compareLabel"></span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Category</th><th class="num">Previous month</th><th class="num">This month</th><th class="num">Change</th></tr></thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/insights.js"></script>
+</body>
+</html>

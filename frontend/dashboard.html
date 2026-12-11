@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="content">
+      <div class="toolbar">
+        <div class="left">
+          <label for="monthPicker" class="text-muted">Month:</label>
+          <input type="month" id="monthPicker" class="input" />
+        </div>
+        <div class="right">
+          <button type="button" class="btn btn-primary" id="addTxBtn"><i class="fa-solid fa-plus"></i> Add Transaction</button>
+        </div>
+      </div>
+
+      <!-- Summary cards (filled by dashboard.js) -->
+      <div class="stats-grid">
+        <div class="card stat-card highlight">
+          <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+          <div><div class="label">Total Balance</div><div class="value" id="statBalance">—</div><div class="meta">All-time income − expenses</div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon bg-income"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div><div class="label">Income</div><div class="value" id="statIncome">—</div><div class="meta" id="statMonthLabel1">This month</div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon bg-expense"><i class="fa-solid fa-arrow-trend-down"></i></div>
+          <div><div class="label">Expenses</div><div class="value" id="statExpense">—</div><div class="meta" id="statCount">—</div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon bg-savings"><i class="fa-solid fa-piggy-bank"></i></div>
+          <div><div class="label">Savings</div><div class="value" id="statSavings">—</div><div class="meta" id="statSavingsRate">—</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2><i class="fa-solid fa-chart-column"></i> Income vs Expenses (last 6 months)</h2></div>
+          <div class="chart-box">
+            <canvas id="trendChart" aria-label="Bar chart of income and expenses for the last 6 months" role="img"></canvas>
+            <div class="chart-empty hidden" id="trendEmpty">No transactions in the last 6 months yet.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-bell"></i> Budget Alerts</h2>
+            <a href="budgets.html" class="btn btn-outline btn-sm">Manage</a>
+          </div>
+          <div id="budgetAlerts"><div class="spinner"></div></div>
+        </div>
+      </div>
+
+      <div class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Transactions</h2>
+            <a href="transactions.html" class="btn btn-outline btn-sm">View all</a>
+          </div>
+          <div id="recentList"><div class="spinner"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2><i class="fa-solid fa-calendar-days"></i> Monthly Summary</h2></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Savings</th></tr></thead>
+              <tbody id="summaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/transactionForm.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budgets | Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="content">
+      <div class="toolbar">
+        <div class="left">
+          <label for="monthPicker" class="text-muted">Month:</label>
+          <input type="month" id="monthPicker" class="input" />
+        </div>
+        <div class="right">
+          <button type="button" class="btn btn-primary" id="addBudgetBtn"><i class="fa-solid fa-plus"></i> Set Budget</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card"><div class="stat-icon bg-purple"><i class="fa-solid fa-bullseye"></i></div>
+          <div><div class="label">Budgets</div><div class="value" id="countTotal">0</div></div></div>
+        <div class="card stat-card"><div class="stat-icon bg-income"><i class="fa-solid fa-circle-check"></i></div>
+          <div><div class="label">On track</div><div class="value" id="countSafe">0</div></div></div>
+        <div class="card stat-card"><div class="stat-icon" style="background:var(--warning-bg);color:var(--warning)"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div><div class="label">Warning (≥80%)</div><div class="value" id="countWarning">0</div></div></div>
+        <div class="card stat-card"><div class="stat-icon bg-expense"><i class="fa-solid fa-circle-exclamation"></i></div>
+          <div><div class="label">Exceeded</div><div class="value" id="countExceeded">0</div></div></div>
+      </div>
+
+      <div id="alertsBox"></div>
+      <div class="budget-grid" id="budgetGrid"><div class="spinner"></div></div>
+    </section>
+  </main>
+
+  <!-- Add / Edit budget modal -->
+  <div class="modal-backdrop" id="budgetModal">
+    <form class="modal small" id="budgetForm" novalidate role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+      <div class="modal-header">
+        <h3 id="budgetModalTitle">Set budget</h3>
+        <button type="button" class="icon-btn" data-close="budgetModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="form-error hidden" id="budgetFormError" role="alert"></div>
+
+      <div class="form-group">
+        <label for="budgetCategory">Category *</label>
+        <select id="budgetCategory" class="input" required></select>
+        <div class="field-hint">"Overall" = total limit for all expenses in the month.</div>
+      </div>
+      <div class="form-group">
+        <label for="budgetMonth">Month *</label>
+        <input type="month" id="budgetMonth" class="input" required />
+      </div>
+      <div class="form-group">
+        <label for="budgetLimit">Limit (₹) *</label>
+        <input type="number" id="budgetLimit" class="input" min="1" step="1" placeholder="e.g. 5000" required />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="budgetModal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="budgetSubmitBtn"><i class="fa-solid fa-check"></i> Save</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/budgets.js"></script>
+</body>
+</html>

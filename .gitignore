@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contain secrets - never commit!)
+.env
+*.env.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
